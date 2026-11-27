@@ -1,0 +1,30 @@
+# KiCad temporary & backup files
+*-backups/
+*.lck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.bak
+fp-info-cache
+_autosave-*
+
+# ESP32 / Arduino / PlatformIO / ESP-IDF build outputs
+.pio/
+build/
+managed_components/
+sdkconfig.old
+compile_commands.json
+.cache/
+*.bin
+*.elf
+*.map
+
+# Secrets & local environment
+.env
+.env.*
+secrets.h
+arduino_secrets.h
+
+# OS / Editor
+.DS_Store
+*.swp
+*~

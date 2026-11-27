@@ -1,0 +1,52 @@
+name: Repository CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Repository Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate JSON and KiCad project files
+        run: |
+          python3 -c '
+          import glob, json
+          for pattern in ["**/*.json", "schematics/*.kicad_pro"]:
+              for path in glob.glob(pattern, recursive=True):
+                  with open(path, "r", encoding="utf-8") as f:
+                      json.load(f)
+                  print("Valid JSON:", path)
+          '
+
+      - name: Validate shell scripts (if any)
+        run: |
+          shopt -s nullglob globstar
+          scripts=(**/*.sh)
+          if [ ${#scripts[@]} -gt 0 ]; then
+            if ! command -v shellcheck >/dev/null 2>&1; then
+              sudo apt-get update && sudo apt-get install -y --no-install-recommends shellcheck
+            fi
+            bash -n "${scripts[@]}"
+            shellcheck -S warning "${scripts[@]}"
+          else
+            echo "No shell scripts present yet; skipping."
+          fi
+
+      - name: Check for accidental secret files
+        run: |
+          if find . -maxdepth 3 \( -name ".env" -o -name ".env.*" -o -name "secrets.h" -o -name "arduino_secrets.h" \) | grep -q .; then
+            echo "Secret file detected in repository!"
+            exit 1
+          fi

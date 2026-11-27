@@ -1,0 +1,31 @@
+name: Bug Report
+description: Report an issue in ESP32-Pocket-Net firmware or schematics
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For security issues or credential leaks, please report privately via [GitHub Security Advisories](https://github.com/priyankparan/ESP32-Pocket-Net/security/advisories/new).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Component
+      options:
+        - Firmware / Code (code/)
+        - Hardware / Schematics (schematics/)
+        - Documentation / Other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the Issue
+      description: What happened vs. expected behavior?
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware / Environment
+      placeholder: "e.g., ESP32 DevKit / KiCad 8 / PlatformIO"
