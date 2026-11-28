@@ -10,12 +10,24 @@ Baseline repository for the ESP32 Pocket Net project.
 
 ```text
 ESP32-Pocket-Net/
-├── code/           # Firmware and source code
-├── schematics/     # KiCad hardware schematics and PCB files
 ├── README.md
 ├── LICENSE
 ├── SECURITY.md
-└── CONTRIBUTING.md
+├── CONTRIBUTING.md
+├── firmware/
+│   ├── esp32/          # ESP32 firmware (src/, include/, lib/, test/, platformio.ini)
+│   └── README.md
+├── desktop/            # Companion Python desktop app, UI, communication & visualization
+├── hardware/
+│   ├── kicad/          # KiCad project, schematics, PCB, symbols & footprints
+│   ├── wiring/         # Wiring diagrams
+│   ├── bom/            # Bill of materials
+│   └── datasheets/     # Component datasheets
+├── simulation/         # Network, firmware, and communication simulations & test data
+├── tests/              # Firmware, desktop, and integration tests + reports
+├── docs/               # Architecture, setup, development, experiments, hardware & images
+├── scripts/            # setup.sh, build.sh, and flash.sh automation scripts
+└── releases/           # Release binaries and artifacts
 ```
 
 ---
@@ -28,7 +40,7 @@ ESP32-Pocket-Net/
 
 ## Hardware & Schematics
 
-Hardware design files are located in [`schematics/`](schematics/).
+Hardware design files are located in [`hardware/kicad/`](hardware/kicad/) (schematics, PCB layout, symbols, footprints), along with [`hardware/wiring/`](hardware/wiring/), [`hardware/bom/`](hardware/bom/), and [`hardware/datasheets/`](hardware/datasheets/).
 
 *Pinout, BOM, and assembly notes to be added later.*
 
@@ -36,7 +48,7 @@ Hardware design files are located in [`schematics/`](schematics/).
 
 ## Firmware & Setup
 
-Source code will live in [`code/`](code/).
+ESP32 firmware lives in [`firmware/esp32/`](firmware/esp32/), companion desktop tooling in [`desktop/`](desktop/), and helper scripts in [`scripts/`](scripts/).
 
 *Build, flashing, and configuration instructions to be added later.*
 
