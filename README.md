@@ -1,4 +1,4 @@
-# ESP32-Pocket-Net (PocketNet)
+# PocketNet
 
 > **Status:** Early setup — project structure, documentation, and roadmap established. Exact ESP32-S3 board and display are not yet finalized; no hardware features are claimed as working yet.
 
@@ -37,7 +37,7 @@
 ## Repository Structure
 
 ```text
-ESP32-Pocket-Net/
+PocketNet/
 ├── firmware/esp32/     # ESP32-S3 firmware (PlatformIO / ESP-IDF)
 ├── desktop/            # Optional Python desktop companion
 ├── hardware/           # KiCad schematics/PCB, wiring, BOM, datasheets
