@@ -54,6 +54,12 @@ PocketNet/
 
 ---
 
+## Tracker
+
+See [PROJECT_TRACKER.md](./PROJECT_TRACKER.md) for the phase-by-phase build checklist.
+
+---
+
 ## License & Disclaimer
 
 Licensed under the [MIT License](LICENSE) — **Copyright (c) 2026 Eliather**.
